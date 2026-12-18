@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Сургучная печать из вашего лого — КНИГИ РОДА</title>
+<style>
+  :root{
+    --bg:#14110f;
+    --bg-soft:#1e1a17;
+    --gold:#c9a86a;
+    --gold-light:#e6d3a3;
+    --text:#e8e0d2;
+    --muted:#a89b85;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:Georgia, 'Times New Roman', serif;
+    line-height:1.6;
+  }
+  .wrap{max-width:860px;margin:0 auto;padding:48px 24px;}
+  h1{
+    font-size:2rem;
+    color:var(--gold-light);
+    letter-spacing:0.02em;
+    margin-bottom:8px;
+    font-weight:normal;
+  }
+  .lead{color:var(--muted);font-size:1.05rem;margin-top:0;}
+  .card{
+    background:var(--bg-soft);
+    border:1px solid rgba(201,168,106,0.25);
+    border-radius:12px;
+    padding:28px;
+    margin:28px 0;
+  }
+  .price{
+    font-size:2.2rem;
+    color:var(--gold);
+    margin:0 0 4px;
+  }
+  .price small{font-size:1rem;color:var(--muted);}
+  ul{padding-left:20px;}
+  li{margin-bottom:8px;}
+  .btn{
+    display:inline-block;
+    background:var(--gold);
+    color:#14110f;
+    text-decoration:none;
+    font-weight:bold;
+    padding:16px 32px;
+    border-radius:8px;
+    font-size:1.1rem;
+    margin-top:12px;
+    transition:background .2s;
+  }
+  .btn:hover{background:var(--gold-light);}
+  .qr-row{
+    display:flex;
+    gap:24px;
+    align-items:center;
+    flex-wrap:wrap;
+    margin-top:20px;
+  }
+  .qr-row img{
+    width:180px;height:180px;
+    background:#fff;
+    padding:8px;
+    border-radius:8px;
+  }
+  .note{color:var(--muted);font-size:0.92rem;}
+  .before-after{
+    display:flex;gap:16px;flex-wrap:wrap;justify-content:center;
+  }
+  .before-after figure{margin:0;flex:1 1 240px;text-align:center;}
+  .before-after img{max-width:100%;border-radius:8px;border:1px solid rgba(201,168,106,0.3);}
+  .before-after figcaption{color:var(--muted);font-size:0.9rem;margin-top:6px;}
+  a{color:var(--gold-light);}
+  .footer{
+    margin-top:48px;
+    padding-top:24px;
+    border-top:1px solid rgba(201,168,106,0.2);
+    color:var(--muted);
+    font-size:0.9rem;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <h1>Сургучная печать из вашего лого</h1>
+  <p class="lead">Объёмный оттиск сургуча из чёрно-белого логотипа — прямо в браузере. Без Photoshop, без дизайнера.</p>
+
+  <!-- Превью до/после -->
+  <div class="before-after">
+    <figure>
+      <img src="images/logo-before.png" alt="Исходный ч/б логотип">
+      <figcaption>Ваш ч/б логотип</figcaption>
+    </figure>
+    <figure>
+      <img src="images/surguch-after.png" alt="Готовый сургучный оттиск">
+      <figcaption>Готовый оттиск</figcaption>
+    </figure>
+  </div>
+
+  <div class="card">
+    <p class="price">490 ₽</p>
+    <p class="note">Файл — сразу после оплаты</p>
+
+    <h3>Что входит</h3>
+    <ul>
+      <li>PNG 1024×1024 с прозрачным фоном</li>
+      <li>Настраиваемый край: волнистый, капли/наплывы, крупность</li>
+      <li>Рельеф, текстура сургуча, блик, тень на бумагу</li>
+      <li>HTML-файл с ползунками: загружаете свой лого, крутите параметры, скачиваете PNG</li>
+    </ul>
+
+    <h3>Как получить файл</h3>
+    <ol>
+      <li>Нажмите «Оплатить» или отсканируйте QR-код</li>
+      <li>После оплаты вы попадёте на страницу «Спасибо» — там кнопка скачивания</li>
+      <li>Если что-то пошло не так — напишите в личку: <a href="https://t.me/alexeyevavv">@alexeyevavv</a></li>
+    </ol>
+
+    <a class="btn" href="ВСТАВЬТЕ_ССЫЛКУ_НА_ОПЛАТУ_РОБОКАССЫ" target="_blank" rel="noopener">Оплатить 490 ₽</a>
+
+    <div class="qr-row">
+      <img src="images/qr-robokassa.png" alt="QR-код для оплаты">
+      <div>
+        <p class="note">Или отсканируйте QR-код камерой телефона — он ведёт на ту же страницу оплаты.</p>
+        <p class="note">После оплаты пришлите скрин в <a href="https://t.me/alexeyevavv">@alexeyevavv</a> — файл отправлю в течение 15 минут.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <p>Геральдическая мастерская Ники Алексеевой · <a href="https://knigi-roda.ru">knigi-roda.ru</a></p>
+  </div>
+
+</div>
+</body>
+</html>
