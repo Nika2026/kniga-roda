@@ -1,76 +1,5 @@
 <!DOCTYPE html>
 <html lang="ru">
-  <style>
-  .archive-password-box {
-    margin: 24px auto;
-    padding: 20px;
-    max-width: 480px;
-    background-color: #f8f9fa;
-    border: 1px solid #e2e8f0;
-    border-radius: 12px;
-    text-align: center;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  }
-
-  .archive-password-label {
-    font-size: 14px;
-    color: #4a5568;
-    margin-bottom: 12px;
-  }
-
-  .password-copy-wrapper {
-    position: relative;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding: 12px 24px;
-    background-color: #ffffff;
-    border: 2px dashed #cbd5e0;
-    border-radius: 8px;
-    cursor: pointer;
-    transition: all 0.2s ease;
-    user-select: all;
-  }
-
-  .password-copy-wrapper:hover {
-    border-color: #4299e1;
-    background-color: #ebf8ff;
-  }
-
-  .password-copy-wrapper:active {
-    transform: scale(0.98);
-  }
-
-  .password-text {
-    font-size: 26px;
-    font-weight: 700;
-    letter-spacing: 2px;
-    color: #1a202c;
-    font-family: "Courier New", Courier, monospace;
-  }
-
-  .copy-badge {
-    position: absolute;
-    top: -14px;
-    right: -10px;
-    background-color: #38a169;
-    color: #ffffff;
-    font-size: 12px;
-    font-weight: 600;
-    padding: 4px 10px;
-    border-radius: 20px;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
-    opacity: 0;
-    transform: translateY(5px);
-    pointer-events: none;
-    transition: opacity 0.25s ease, transform 0.25s ease;
-  }
-
-  .copy-badge.show {
-    opacity: 1;
-    transform: translateY(0);
-  }
-</style>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -116,12 +45,73 @@
     padding:16px 36px;
     border-radius:8px;
     font-size:1.15rem;
-    margin-top:16px;
+    margin-top:8px;
     transition:background .2s;
   }
   .btn:hover{background:var(--gold-light);}
   .note{color:var(--muted);font-size:0.92rem;margin-top:16px;}
   a{color:var(--gold-light);}
+
+  /* Блок с паролем внутри карточки в едином стиле */
+  .password-section{
+    margin-top:28px;
+    padding-top:24px;
+    border-top:1px solid rgba(201,168,106,0.18);
+  }
+  .password-label{
+    color:var(--muted);
+    font-size:0.92rem;
+    margin-bottom:12px;
+  }
+  .password-copy-wrapper{
+    position:relative;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    padding:14px 28px;
+    background-color:var(--bg);
+    border:1px dashed rgba(201,168,106,0.55);
+    border-radius:8px;
+    cursor:pointer;
+    transition:all 0.2s ease;
+    user-select:all;
+  }
+  .password-copy-wrapper:hover{
+    border-color:var(--gold-light);
+    background-color:rgba(201,168,106,0.08);
+  }
+  .password-copy-wrapper:active{
+    transform:scale(0.98);
+  }
+  .password-text{
+    font-size:1.45rem;
+    font-weight:bold;
+    letter-spacing:2px;
+    color:var(--gold-light);
+    font-family:'Courier New', Courier, monospace;
+  }
+  .copy-badge{
+    position:absolute;
+    top:-14px;
+    right:-12px;
+    background-color:var(--gold);
+    color:#14110f;
+    font-family:Georgia, 'Times New Roman', serif;
+    font-size:0.78rem;
+    font-weight:bold;
+    padding:3px 10px;
+    border-radius:20px;
+    box-shadow:0 4px 10px rgba(0,0,0,0.45);
+    opacity:0;
+    transform:translateY(5px);
+    pointer-events:none;
+    transition:opacity 0.25s ease, transform 0.25s ease;
+  }
+  .copy-badge.show{
+    opacity:1;
+    transform:translateY(0);
+  }
+
   .footer{
     margin-top:48px;
     padding-top:24px;
@@ -140,14 +130,14 @@
   <div class="card">
     <a class="btn" href="Генератор Сургучной печати V4-0.zip" download>Скачать файл</a>
     <p class="note">Внутри: HTML-инструмент с ползунками и краткая инструкция.</p>
-  </div>
-  <div class="archive-password-box">
-  <div class="archive-password-label">Пароль для распаковки архива (нажмите, чтобы скопировать):</div>
-  </div>
-  
-  <div class="password-copy-wrapper" onclick="copyArchivePassword(this)" title="Нажмите, чтобы скопировать">
-    <span class="password-text" id="archivePasswordText">Master-Heraldiki</span>
-    <span class="copy-badge" id="copyStatusBadge">✓ Скопировано</span>
+
+    <div class="password-section">
+      <div class="password-label">Пароль для распаковки архива (нажмите, чтобы скопировать):</div>
+      <div class="password-copy-wrapper" onclick="copyArchivePassword()" title="Нажмите, чтобы скопировать">
+        <span class="password-text" id="archivePasswordText">Master-Heraldiki</span>
+        <span class="copy-badge" id="copyStatusBadge">✓ Скопировано</span>
+      </div>
+    </div>
   </div>
   
   <p class="note">
@@ -161,8 +151,9 @@
   </div>
 
 </div>
+
 <script>
-  function copyArchivePassword(element) {
+  function copyArchivePassword() {
     const passwordText = document.getElementById('archivePasswordText').innerText;
     const badge = document.getElementById('copyStatusBadge');
 
